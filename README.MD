@@ -555,6 +555,13 @@ KLine 系统的研究核心模块
 
 说明：`dataset` 是 Lab 层唯一允许访问 `api` 的模块。
 
+兼容性说明：
+- 股票池接口按顺序兼容 `/universe`、`/symbols`、`/stocks`。
+- 股票代码字段兼容 `symbol/ts_code/code/ticker/stock_code/sec_code`。
+- K线请求参数兼容 `code` 与 `symbol`（优先 `code`，失败回退 `symbol`）。
+- K线时间字段兼容 `date/trade_date/datetime/time/timestamp/ts/dt` 并标准化为 `date`。
+- K线收盘字段兼容 `close/close_price/closePrice/adj_close/adjClose/c` 并标准化为 `close`。
+
 ### 13.2 feature（特征提取层）
 
 - `Feature.extract(df) -> dict[str, float]`
@@ -619,4 +626,22 @@ KLine 系统的研究核心模块
 - `ensure_datetime_column(df, column='date') -> DataFrame`
 - `chunked(items, size) -> list[list[Any]]`
 - `safe_float(value, default=nan) -> float`
+
+
+### 13.11 scripts（命令行编排层）
+
+- `python -m scripts.run_big_move_pattern --start ... --end ...`
+- 关键参数：
+  - `--window`：未来涨幅计算窗口（默认 5）
+  - `--pct`：未来涨幅阈值（默认 0.30）
+  - `--before`：事件前回看交易日（默认 20）
+  - `--symbols`：逗号分隔股票池（可选）
+  - `--symbols-file`：txt/csv 股票池文件（可选）
+  - `--progress-step`：每 N 只股票打印一次进度（可选）
+  - `--quiet`：关闭中间日志（可选）
+
+输出：
+- `events.csv`
+- `features.csv`
+- `pattern.json`
 

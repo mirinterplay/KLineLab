@@ -23,15 +23,19 @@
 - `get_universe(start, end, market='A', api=None) -> list[str]`
   - 服务实现。调用 API 读取股票池，兼容不同返回结构。
 - `get_kline(symbol, start, end, freq='1d', api=None) -> DataFrame`
-  - 服务实现。获取并标准化单标的 K 线数据。
+  - 服务实现。获取并标准化单标的 K 线数据（请求参数兼容 `code/symbol`）。
 - `get_panel(symbols, start, end, api=None) -> dict[str, DataFrame]`
   - 服务实现。批量拉取并构建 `symbol -> DataFrame`。
 - `get_window(df, end_date, days) -> DataFrame`
   - 服务实现。截取 `end_date` 之前（含当天）的末尾 `days` 行。
+- `_extract_symbols(payload) -> list[str]`
+  - 内部方法。兼容多种股票池返回结构与字段名。
 - `_normalize_rows(payload) -> list[dict]`
   - 内部方法。兼容 `list` / `{data:...}` / `{items:...}`。
+- `_normalize_kline_columns(df) -> DataFrame`
+  - 内部方法。标准化 `date/close` 字段，兼容 `trade_date` 等别名。
 - `_to_frame(rows) -> DataFrame`
-  - 内部方法。统一 DataFrame 转换、时间列处理与排序。
+  - 内部方法。统一 DataFrame 转换、字段标准化、时间排序。
 
 ### feature
 
